@@ -2,7 +2,9 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { io } from "socket.io-client";
 
-const socket = io("http://localhost:3000");
+const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || "http://localhost:3000";
+
+const socket = io(SOCKET_URL);
 export default function RoomEntry() {
   const [roomId, setRoomId] = useState("");
   const [error, setError] = useState("");
