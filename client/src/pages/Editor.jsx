@@ -68,7 +68,7 @@ export default function EditorPage() {
     });
 
     socket.on("room_peers", ({ count }) => {
-      setPeers(count);
+      setPeers(count - 2); // exclude self and server
     });
 
     // ─── Code updates ─────────────────────────
